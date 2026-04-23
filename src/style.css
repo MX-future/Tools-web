@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #141413;
+  --color-brand-light: #faf9f5;
+  --color-brand-mid: #b0aea5;
+  --color-brand-subtle: #e8e6dc;
+  --color-brand-orange: #d97757;
+  --color-brand-blue: #6a9bcc;
+  --color-brand-green: #788c5d;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-up: slideUp 0.5s ease-out forwards;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-light text-brand-dark transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-brand-dark text-brand-light;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl bg-white/70 border border-white/20 shadow-lg;
+  }
+
+  .dark .glass-panel {
+    @apply bg-white/5 border-white/10;
+  }
+
+  .tool-card {
+    @apply relative overflow-hidden rounded-3xl border transition-all duration-300 cursor-pointer;
+    @apply bg-white border-brand-subtle/50 shadow-sm;
+  }
+
+  .dark .tool-card {
+    @apply bg-white/5 border-white/10;
+  }
+
+  .tool-card:hover {
+    @apply -translate-y-1 shadow-xl border-brand-orange/30;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl bg-brand-orange text-white font-medium transition-all duration-200;
+    @apply hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl border font-medium transition-all duration-200;
+    @apply border-brand-mid/30 text-brand-dark hover:bg-brand-subtle/50 active:scale-[0.98];
+  }
+
+  .dark .btn-secondary {
+    @apply border-white/20 text-brand-light hover:bg-white/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
